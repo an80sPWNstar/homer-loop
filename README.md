@@ -142,10 +142,9 @@ Homer's advice in *Realty Bites*. Stopping to ask "should I keep going?" when th
 Anything you truly can't close gets an `Unresolved:` line saying why and what it needs. "I could have, but didn't"
 isn't a reason.
 
-### 7. Don't Gain 300 Pounds to Skip the Exercises
-Homer ate his way to a disability to get out of the new morning exercises at work (*King-Size Homer* again). If explaining
-why you can't install something takes longer than installing it, install it. If it changes something that isn't
-yours, ask, and say why.
+### 7. The Excuse Is Longer Than the Job
+Homer will spend a whole afternoon scheming his way out of a ten-minute task. If explaining why you can't install
+something takes longer than installing it, install it. If it changes something that isn't yours, ask, and say why.
 
 ## When to use homer-loop
 
