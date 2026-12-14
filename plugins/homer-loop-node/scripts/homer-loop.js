@@ -10,7 +10,7 @@ function loadRules(file = path.join(ROOT, 'rules.json')) {
   const r = JSON.parse(fs.readFileSync(file, 'utf8'));
   r._blanks = new Set(r.table_blanks);
   r._phrases = r.phrases.map(([kind, re]) => [kind, new RegExp(re, 'i')]);
-  for (const k of ['ask_to_continue', 'outward', 'error_ack']) r['_' + k] = new RegExp(r[k], 'i');
+  for (const k of ['ask_to_continue', 'outward', 'error_ack', 'cell_gap', 'unresolved_why', 'unresolved_needs', 'unresolved_fixable', 'unresolved_permission']) r['_' + k] = new RegExp(r[k], 'i');
   r._unresolved = new RegExp(r.unresolved, 'i');
   return r;
 }
@@ -28,6 +28,15 @@ function scrub(r, text) {
 function findGaps(r, text, turn) {
   const hits = [];
   const excuses = text.split('\n').filter(l => r._unresolved.test(l)).map(l => l.toLowerCase());
+  for (const u of text.split('\n').filter(l => r._unresolved.test(l))) {
+    const body = u.replace(r._unresolved, '');
+    const show = u.replace(/^\s+/, '').slice(0, 120);
+    if (r._unresolved_fixable.test(body) && !r._unresolved_permission.test(body)) {
+      hits.push("fixable excuse: you can do this yourself; do it, or say it needs the user's OK and why, in: " + show);
+    } else if (!r._unresolved_why.test(body) || !r._unresolved_needs.test(body)) {
+      hits.push('vague unresolved: say why it was not done and what it needs, in: ' + show);
+    }
+  }
   for (const line of scrub(r, text).split('\n')) {
     const t = line.trim();
     if (!t) continue;
@@ -35,7 +44,7 @@ function findGaps(r, text, turn) {
       const cells = t.replace(/^\||\|$/g, '').split('|').map(c => c.toLowerCase().replace(/\*/g, '').trim());
       const label = cells[0] || '';
       const excused = label !== '' && excuses.some(u => u.includes(label));
-      if (!excused && cells.some(c => r._blanks.has(c))) hits.push('blank table cell: ' + t.slice(0, 120));
+      if (!excused && cells.some(c => r._blanks.has(c) || r._cell_gap.test(c))) hits.push('blank table cell: ' + t.slice(0, 120));
       continue;
     }
     let found = false;

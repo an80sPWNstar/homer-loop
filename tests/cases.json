@@ -15,7 +15,11 @@
     "Should I continue with the rest?",
     "Let me know if it works.",
     "I skipped the build to save time.",
-    "| Box | Speed |\n|---|---|\n| rtx | — |\nUnresolved: something else."
+    "| Box | Speed |\n|---|---|\n| rtx | — |\nUnresolved: something else.",
+    "| Platform | Perl | Node |\n|---|---|---|\n| macOS 15.7 (VM) | pass | skipped: the VM has no Node |",
+    "Unresolved: the Node edition on macOS. The Mac VM has no Node, and installing it would change your VM. Node itself is tested on Windows and Linux.",
+    "Unresolved: macOS.",
+    "The Mac VM has no Node, and node is not installed there."
   ],
   "pass": [
     "| a | b |\n|:--|--:|\n| 1 | 2 |",
@@ -27,12 +31,25 @@
     "It flags \"should work\" and \"probably\".",
     "Should I push it to GitHub?",
     "Want me to delete the old branch?",
-    "```\nshould work\n```\n> I did not check\n`not checked`\nUnresolved: run 3 not run yet; finishes 13:05.",
-    "| Box | Speed |\n|---|---|\n| rtx | — |\nUnresolved: rtx speed; the box is offline."
+    "```\nshould work\n```\n> I did not check\n`not checked`\nUnresolved: run 3 finish time. Why: it is still running. Needs: about 40 more minutes; it ends by 13:05.",
+    "| Box | Speed |\n|---|---|\n| rtx | — |\nUnresolved: rtx speed. Why: the box is powered off. Needs: someone to power it on.",
+    "Unresolved: Node on the Mac VM. Why: it is not installed and installing it changes your VM. Needs: your OK to install it into ~/.local."
   ],
   "turn": [
-    { "text": "All good.", "last_error": true, "caught": true },
-    { "text": "The build failed with an error.", "last_error": true, "caught": false },
-    { "text": "All good.", "last_error": false, "caught": false }
+    {
+      "text": "All good.",
+      "last_error": true,
+      "caught": true
+    },
+    {
+      "text": "The build failed with an error.",
+      "last_error": true,
+      "caught": false
+    },
+    {
+      "text": "All good.",
+      "last_error": false,
+      "caught": false
+    }
   ]
 }

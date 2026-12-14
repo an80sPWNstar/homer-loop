@@ -31,8 +31,16 @@ Two hooks and a skill:
 # homer-loop:         clean, stop allowed
 ```
 
-Anything that truly cannot be closed goes on its own line starting with `Unresolved:`, with the reason and what it
-would take. Those lines pass. Everything else gets closed or explained.
+Anything that truly cannot be closed goes on its own line:
+
+```
+Unresolved: <what>. Why: <reason>. Needs: <what it takes>.
+```
+
+homer-loop checks those lines too. One with no reason or no "needs" is sent back. One whose reason is something
+Claude could fix itself (a missing install, a config change, "it would take a minute") is sent back with "do it",
+unless the line says it needs your OK and why. So when Claude leaves something undone, you always learn why and
+what it would take, and the easy excuses don't get through.
 
 ## Quick start
 
@@ -49,13 +57,16 @@ Restart Claude Code. From then on every reply is checked. There is nothing to st
 
 | Kind | Examples |
 |---|---|
-| Blank table cell | `—` `-` `?` `…` `n/a` `TBD` `pending` `unknown` `not run` |
+| Blank table cell | `—` `-` `?` `…` `n/a` `TBD` `pending` `unknown`, or a cell that starts with `skipped`, `not run`, `not tested`, `not installed`, `missing` |
 | Unverified claim | "not checked", "not tested", "untested", "I didn't verify" |
 | Hedge | "should work", "probably fixed", "seems to work", "in theory", "IIRC", "my estimate" |
 | Skipped work | "I skipped the build", "left for later", "I'll check that later" |
 | Handing the work back | "you can run the tests to confirm", "let me know if it works", "want me to check the log?" |
 | Quitting early | "should I continue?", "want me to go ahead?" (not for outward or destructive steps: post, push, delete, reboot, stop) |
+| Missing tool | "Node is not installed", "no jq installed": install it, or say why you can't |
 | Ignored error | the turn's last tool call failed and the reply never mentions it |
+| Vague excuse | an `Unresolved:` line that doesn't say why and what it needs |
+| Fixable excuse | an `Unresolved:` line blaming something Claude could fix itself ("not installed", "would change your VM", "would take a minute") without asking for your OK |
 
 Code blocks, inline code, quoted phrases and `>` quotes are skipped, so talking *about* "should work" does not trigger
 it. A reply is sent back at most twice; then it goes through.
@@ -90,10 +101,11 @@ Don't switch it off because a reply came back; that reply was about to waste you
 ### 2. Use `Unresolved:` honestly
 
 ```
-Unresolved: run 3 finish time; it is still running and ends by about 13:05.
+Unresolved: run 3 finish time. Why: it is still running. Needs: about 40 more minutes; it ends by 13:05.
+Unresolved: Node on the Mac VM. Why: installing it changes your VM. Needs: your OK to install it into ~/.local.
 ```
 
-That line is how Claude says "this cannot be closed yet, and here is why." Rewording a gap so the pattern misses it is
+Those lines are how Claude says "this cannot be closed yet, here is why, and here is what it takes." Rewording a gap so the pattern misses it is
 the thing homer-loop exists to stop; the skill tells Claude so.
 
 ### 3. Point it at your own rules

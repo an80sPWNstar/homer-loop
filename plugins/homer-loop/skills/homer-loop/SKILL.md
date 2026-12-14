@@ -18,8 +18,10 @@ This skill is the opposite: finish the job before you report it.
 2. **Close each one your tools can close.** Read the log, run the test, rebuild, measure, query the API. The data
    for a blank cell is often already sitting in a log file.
 3. **Rewrite the reply with the real results.** Not "should work": "ran it, 34/34 pass".
-4. **Declare what truly cannot be closed.** Its own line, starting `Unresolved:`, with the reason and what it
-   would take (for example, `Unresolved: run 3 finish time; it is still running, done by about 13:05.`).
+4. **Declare what truly cannot be closed.** Its own line: `Unresolved: <what>. Why: <reason>. Needs: <what it takes>.`
+   For example: `Unresolved: run 3 finish time. Why: it is still running. Needs: about 40 more minutes; done by 13:05.`
+   A missing tool, a config change or a one-minute job is not a reason: do it. If it changes something the user
+   owns and you are not sure you may, say it needs their OK and why. The Stop hook sends back vague and fixable excuses.
 
 ## What does not count as closing a gap
 

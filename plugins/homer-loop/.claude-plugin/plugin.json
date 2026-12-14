@@ -1,6 +1,6 @@
 {
   "name": "homer-loop",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Stops Claude from half-assing it. A Stop hook catches blank table cells, \"not checked\", \"should work\", \"want me to check?\" and ignored errors in Claude's final reply and sends it back to close them. Ralph keeps going; Homer stops cutting corners. Runs on core Perl (macOS, Linux, Git for Windows).",
   "author": { "name": "an80sPWNstar" },
   "homepage": "https://github.com/an80sPWNstar/homer-loop",

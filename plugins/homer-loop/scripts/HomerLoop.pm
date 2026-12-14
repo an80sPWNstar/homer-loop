@@ -22,7 +22,7 @@ sub load_rules {
     close $fh;
     $r->{_blanks} = { map { $_ => 1 } @{ $r->{table_blanks} } };
     $r->{_phrases} = [ map { [ $_->[0], qr/$_->[1]/i ] } @{ $r->{phrases} } ];
-    $r->{"_$_"} = qr/$r->{$_}/i for qw(ask_to_continue outward error_ack);
+    $r->{"_$_"} = qr/$r->{$_}/i for qw(ask_to_continue outward error_ack cell_gap unresolved_why unresolved_needs unresolved_fixable unresolved_permission);
     $r->{_unresolved} = qr/$r->{unresolved}/im;
     return $r;
 }
@@ -39,6 +39,16 @@ sub find_gaps {
     my ($r, $text, $turn) = @_;
     my @hits;
     my @excuses = map { lc } grep { /$r->{_unresolved}/ } split /\n/, $text;
+    for my $u (grep { /$r->{_unresolved}/ } split /\n/, $text) {
+        (my $body = $u) =~ s/$r->{_unresolved}//;
+        my $show = substr($u =~ s/^\s+//r, 0, 120);
+        if ($body =~ $r->{_unresolved_fixable} && $body !~ $r->{_unresolved_permission}) {
+            push @hits, "fixable excuse: you can do this yourself; do it, or say it needs the user's OK and why, in: $show";
+        }
+        elsif ($body !~ $r->{_unresolved_why} || $body !~ $r->{_unresolved_needs}) {
+            push @hits, "vague unresolved: say why it was not done and what it needs, in: $show";
+        }
+    }
     for my $line (split /\n/, scrub($r, $text)) {
         (my $t = $line) =~ s/^\s+|\s+$//g;
         next if $t eq '';
@@ -48,7 +58,7 @@ sub find_gaps {
             my $label   = $cells[0] // '';
             my $excused = $label ne '' && grep { index($_, $label) >= 0 } @excuses;
             push @hits, 'blank table cell: ' . substr($t, 0, 120)
-                if !$excused && grep { $r->{_blanks}{$_} } @cells;
+                if !$excused && grep { $r->{_blanks}{$_} || /$r->{_cell_gap}/ } @cells;
             next;
         }
         my $found = 0;

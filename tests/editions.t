@@ -68,12 +68,16 @@ for my $name (qw(perl node)) {
             is(run_hook(\@hook, { session_id => $s, last_assistant_message => 'not checked', stop_hook_active => JSON::PP::true }, %env), undef, 'gives up after two bounces');
             is(run_hook(\@hook, { session_id => "$name-f", last_assistant_message => 'not checked' }, %env, HOMER_LOOP => 'off'), undef, 'HOMER_LOOP=off disables it');
 
+            my $why = run_hook(\@hook, { session_id => "$name-h", last_assistant_message => "Unresolved: Node on macOS. The VM has no Node, and installing it would change your VM." }, %env);
+            like($why && $why->{reason}, qr/fixable excuse/, 'a fixable Unresolved excuse is sent back');
+            my $vague = run_hook(\@hook, { session_id => "$name-i", last_assistant_message => 'Unresolved: macOS.' }, %env);
+            like($vague && $vague->{reason}, qr/vague unresolved/, 'a vague Unresolved line is sent back');
             my $remind = run_cmd([@{ $e->{run} }, catfile($e->{dir}, "remind.$e->{ext}")], $TMP);
             like($remind, qr/^homer-loop: before you report/, 'reminder prints');
 
             my @ctl  = (@{ $e->{run} }, catfile($e->{dir}, "homer-ctl.$e->{ext}"));
             my $proj = tempdir(CLEANUP => 1);
-            like(run_cmd([@ctl, 'status'], $proj, %env), qr/homer-loop: ON.*Replies checked: 5\s+Caught half-assing: 4/s, 'status counts replies (bounces excluded)');
+            like(run_cmd([@ctl, 'status'], $proj, %env), qr/homer-loop: ON.*Replies checked: 7\s+Caught half-assing: 6/s, 'status counts replies (bounces excluded)');
             like(run_cmd([@ctl, 'off'], $proj, %env), qr/OFF for this project/, '/homer-off');
             ok(-e catfile($proj, '.claude', 'homer-loop.off'), 'off writes the project switch');
             is(run_hook(\@hook, { session_id => "$name-g", cwd => np($name, $proj), last_assistant_message => 'not checked' }, %env), undef, 'project switch disables the hook');
