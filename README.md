@@ -143,7 +143,7 @@ Anything you truly can't close gets an `Unresolved:` line saying why and what it
 isn't a reason.
 
 ### 7. Don't Gain 300 Pounds to Skip the Exercises
-Homer ate his way to a disability to avoid five minutes of morning exercise (*King-Size Homer* again). If explaining
+Homer ate his way to a disability to get out of the new morning exercises at work (*King-Size Homer* again). If explaining
 why you can't install something takes longer than installing it, install it. If it changes something that isn't
 yours, ask, and say why.
 
