@@ -1,0 +1,14 @@
+{
+  "name": "homer-loop",
+  "description": "homer-loop: catch half-finished replies before Claude hands them over",
+  "owner": { "name": "an80sPWNstar" },
+  "plugins": [
+    {
+      "name": "homer-loop",
+      "description": "Reminder before every task plus a Stop hook that sends Claude back to close gaps it was about to hand you.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/an80sPWNstar/homer-loop"
+    }
+  ]
+}
