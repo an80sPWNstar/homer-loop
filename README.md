@@ -46,7 +46,7 @@ Those lines are exempt. Everything else gets closed or explained.
 /plugin install homer-loop@homer-loop
 ```
 
-Needs `node` on the PATH (any current LTS).
+Needs `perl` (ships with macOS, Linux and Git for Windows).
 
 ## Turn it off
 
@@ -57,7 +57,7 @@ Needs `node` on the PATH (any current LTS).
 ## Tests
 
 ```
-node --test tests/stop-check.test.js
+prove tests/
 ```
 
 ## Why "Homer"
