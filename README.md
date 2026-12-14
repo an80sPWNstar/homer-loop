@@ -133,7 +133,11 @@ Don't stop to ask "should I keep going?" when the job is yours.
 "Should work" isn't "works."
 
 ### 6. Say It or Solve It
-Anything you truly can't close gets an `Unresolved:` line with the reason.
+Anything you truly can't close gets an `Unresolved:` line saying why and what it needs. "I could have, but
+didn't" isn't a reason.
+
+### 7. The Ladder's Right There
+If the fix is one install away, install it. If it changes something that isn't yours, ask, and say why.
 
 ## When to use homer-loop
 
