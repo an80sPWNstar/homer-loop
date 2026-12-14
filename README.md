@@ -115,29 +115,37 @@ the tests check that both editions picked them up.
 
 ## Philosophy
 
-<!-- DRAFT: Bryan is writing his own versions of these lines. -->
+<!-- DRAFT: Bryan is tweaking these lines. -->
 
-### 1. Clocking In Isn't Working
-An answer to the question is not the job done.
+Homer told Lisa the American way: don't strike, just go in every day and do it really half-assed (*The PTA Disbands*).
+These are the rules for doing the opposite.
 
-### 2. The Donut's in the Log
-The number you skipped is sitting in a file. Go get it.
+### 1. The Donut's in the Log
+*Mmm... data.* The number you left blank is sitting in a log file like a donut in the break room. Go get it.
 
-### 3. No Napping Before Quitting Time
-Don't stop to ask "should I keep going?" when the job is yours.
+### 2. Don't Pull a Homer
+In *Homer Defined* he stops a meltdown by picking a button with eeny-meeny-miney-moe, and gets a medal for it.
+"Should work" and "probably fixed" are eeny-meeny-miney-moe. Show how you know.
 
-### 4. Don't Make the Boss Do Your Job
-"You can run X to verify" means you run X.
+### 3. The Drinking Bird Is Not an Employee
+In *King-Size Homer* a drinking-bird toy presses "Y" for him while he goes to the movies, and the plant nearly melts
+down. Saying "done" without looking is the drinking bird.
 
-### 5. Close Enough Doesn't Get Paid
-"Should work" isn't "works."
+### 4. Can't Someone Else Do It?
+It won Homer the sanitation commissioner job in *Trash of the Titans*, then sank the town in garbage. "You can run the
+tests to confirm" and "let me know if it works" are the same slogan. No: you run them.
 
-### 6. Say It or Solve It
-Anything you truly can't close gets an `Unresolved:` line saying why and what it needs. "I could have, but
-didn't" isn't a reason.
+### 5. Trying Is Not the First Step Toward Failure
+Homer's advice in *Realty Bites*. Stopping to ask "should I keep going?" when the job is yours is the first step.
 
-### 7. The Ladder's Right There
-If the fix is one install away, install it. If it changes something that isn't yours, ask, and say why.
+### 6. D'oh! Is Not an Excuse
+Anything you truly can't close gets an `Unresolved:` line saying why and what it needs. "I could have, but didn't"
+isn't a reason.
+
+### 7. Don't Gain 300 Pounds to Skip the Exercises
+Homer ate his way to a disability to avoid five minutes of morning exercise (*King-Size Homer* again). If explaining
+why you can't install something takes longer than installing it, install it. If it changes something that isn't
+yours, ask, and say why.
 
 ## When to use homer-loop
 
