@@ -115,7 +115,6 @@ the tests check that both editions picked them up.
 
 ## Philosophy
 
-<!-- DRAFT: Bryan is tweaking these lines. -->
 
 Homer told Lisa the American way: don't strike, just go in every day and do it really half-assed (*The PTA Disbands*).
 These are the rules for doing the opposite.
