@@ -158,7 +158,7 @@ Git for Windows.
 | Windows with Git for Windows | works (Git for Windows bundles Perl) | needs Node 18+ installed |
 | Windows **without** Git for Windows | **does not run** (see below) | works with Node 18+ |
 
-Tested on macOS 15.7 (Perl), Ubuntu with Perl 5.38 and Node 18, and Windows 11 with Perl 5.42 and Node 24.
+Tested with both editions on macOS 15.7 (Perl 5.34, Node 26), Ubuntu (Perl 5.38, Node 18) and Windows 11 (Perl 5.42, Node 24).
 
 ### The Windows limit
 
