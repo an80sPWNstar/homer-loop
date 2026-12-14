@@ -154,12 +154,18 @@ If the fix is one install away, install it. If it changes something that isn't y
 
 Measured on one user's real sessions, 2026-12-04 to 12-14:
 
-- **208 replies across 20 sessions** were scanned. homer-loop flagged **43 (21%)**. Most hits were honest admissions
+- **208 replies across 20 sessions** were scanned. homer-loop flagged **44 (21%)**. Most hits were honest admissions
   such as "Not checked: whether your file trains", which it now pushes Claude to actually check.
-- Of the 5 replies the user called out as lazy in the very next message, it caught **3**, including the comparison
-  table with `—` where the rtx speeds belonged; those speeds were in a server log the whole time.
+- Of the 6 replies the user called out as lazy in the very next message, it catches **4**. One is the comparison table
+  with `—` where the rtx speeds belonged; those speeds were in a server log the whole time. Another is a test table
+  with "skipped: the VM has no Node" plus an `Unresolved:` line saying installing Node "would change your VM". Node
+  installed in 30 seconds.
+- The same "not installed" check found one more in older sessions: "Qt desktop app: not built, because Qt isn't
+  installed here."
 - Live in Claude Code (Haiku): a reply with a `—` cell bounced once, Claude looked into it and wrote an `Unresolved:`
-  line, done in 5.1 s for about $0.002. A clean reply passed in 1.4 s with no bounce.
+  line, done in 5.1 s for about $0.002. The "would change your VM" excuse bounced once and came back as "Why: …
+  Needs: your OK to install Node. Say yes and I'll install it", done in 7.6 s for about $0.008. A clean reply passed in
+  1.4 s with no bounce.
 - The hook script runs in about 10 ms on Linux and 50 ms on macOS.
 
 ## Platform support
