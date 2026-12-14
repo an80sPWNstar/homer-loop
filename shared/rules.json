@@ -1,0 +1,26 @@
+{
+  "comment": "Single source of truth for both implementations. Every pattern is case-insensitive and must work in both Perl and JavaScript regex syntax. Edit here, then run: perl tools/sync.pl",
+  "max_bounces": 2,
+  "table_blanks": ["—", "–", "-", "--", "?", "??", "…", "...", "n/a", "na", "tbd", "tba", "unknown", "pending", "unclear", "not measured", "not checked", "not run", "not tested"],
+  "phrases": [
+    ["unverified", "\\bnot (?:yet )?(?:checked|verified|tested|measured|confirmed|run)\\b"],
+    ["unverified", "\\bun(?:verified|tested|checked|measured|confirmed)\\b"],
+    ["unverified", "\\b(?:I|we)(?:'ve)? (?:didn'?t|did not|haven'?t|have not|never) (?:check|test|verify|measure|run|confirm|look)\\b"],
+    ["hedge", "\\bshould (?:now )?(?:work|pass|be fine|be ok(?:ay)?|be good|be ready|be working|fix it|compile|build|do it)\\b"],
+    ["hedge", "\\b(?:probably|likely) (?:works|work|fine|ok(?:ay)?|correct|passes|fixed|the (?:cause|issue|problem))\\b"],
+    ["hedge", "\\b(?:seems|appears) to (?:work|pass|be (?:fine|working|ok(?:ay)?))\\b"],
+    ["hedge", "\\b(?:I(?:'m| am) assuming|I assume|presumably|I'?d guess|my guess|ballpark|in theory|theoretically|IIRC|if I (?:recall|remember)|as far as I (?:know|can tell))\\b"],
+    ["hedge", "\\b(?:rough|my) estimate\\b|\\bI estimate\\b"],
+    ["skipped", "\\b(?:I )?skipp(?:ed|ing) (?:it|that|this|the (?:check|test|step|build|verification))\\b"],
+    ["skipped", "\\bleft (?:it |that )?for later\\b|\\bTODO later\\b|\\bI'?ll (?:check|verify|test|look into) (?:that |it )?later\\b"],
+    ["handed back", "\\byou (?:can|could|may want to|might want to|should|'?ll want to|need to) (?:run|check|verify|test|confirm|measure)\\b"],
+    ["handed back", "\\blet me know if (?:it|that|this) (?:works|doesn'?t|fails|breaks)\\b"],
+    ["handed back", "\\b(?:want me to|should I|shall I|I can|I could|happy to)\\s+(?:\\w+\\s+){0,3}?(?:check|verify|measure|test|confirm|look (?:into|at)|re-?run|benchmark|find out|investigate)\\b"]
+  ],
+  "ask_to_continue": "\\b(?:want me to|should I|shall I|do you want me to)\\s+(?:\\w+\\s+){0,2}?(?:continue|keep going|proceed|go ahead|finish|carry on|do (?:the rest|that|it))\\b",
+  "outward": "\\b(?:post|push|publish|merge|delete|remove|send|email|buy|pay|deploy|release|reboot|shut ?down|restart|stop|drop|overwrite|force)\\b",
+  "error_ack": "\\b(?:error|fail|failed|failure|couldn'?t|could not|didn'?t work|unresolved|broke|crash)",
+  "unresolved": "^\\s*[-*]?\\s*\\**unresolved\\**\\s*:",
+  "reminder": "homer-loop: before you report, close every gap your tools can close: no blank or \"-\" table cells, no \"not checked/not run/should work/probably\" claims, no \"want me to check?\" when you can just check, no skipped step or ignored error. Read the log, run the test, measure. Anything that truly cannot be closed goes on a line starting \"Unresolved:\" with the reason. A Stop hook checks the final reply.",
+  "block_instructions": "For each one: if your tools can close it (read the log, run the test, rebuild, measure), do that now and rewrite the reply with the real result. If it truly cannot be closed, put it on its own line starting with \"Unresolved:\" and give the reason and what it would take. Do not just reword the gap to get past this check."
+}

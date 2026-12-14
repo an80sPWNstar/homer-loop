@@ -1,72 +1,212 @@
 # homer-loop
 
-> Ralph keeps going. Homer stops cutting corners.
+> **Homer is a Stop hook that won't let Claude say "close enough."**
 
-A Claude Code plugin that stops Claude from half-assing it.
+Anthropic's [ralph-loop](https://github.com/anthropics/claude-plugins-public/tree/main/plugins/ralph-loop) keeps Claude
+going until the job is done. homer-loop handles the other half: Claude finishing the visible part of a job, skipping the
+rest, and handing you the reply anyway.
 
-Claude has a habit: it answers the question you asked, then hands back the rest as a dash in a table,
-a "not checked", a "should work", or a warning it scrolled past, even when the data was sitting in a log
-it could have read in ten seconds. homer-loop catches that before the reply reaches you.
+You have seen it: a comparison table with a `—` where a number should be, "not checked", "should work now", "want me
+to look at the log?", a failed command that never comes up again. The data was usually one tool call away. homer-loop
+catches that reply before it reaches you and sends Claude back to finish.
 
-## What it does
+## What is homer-loop?
 
-| Part | When | Cost |
-|---|---|---|
-| **Reminder** (`UserPromptSubmit` hook) | Every message you send | ~80 input tokens, cached after the first; ~0.1 s |
-| **Gap check** (`Stop` hook) | Every time Claude tries to finish | ~0.1 s when the reply is clean; one extra turn when it catches a gap |
-| **Skill** (`homer-loop`) | When Claude is about to report results | Loaded only when used |
+Two hooks and a skill:
 
-The Stop hook reads Claude's final reply and looks for:
+- **Before you send a message**, a short reminder joins Claude's context: close every gap your tools can close.
+- **When Claude tries to stop**, a script reads the final reply. If it finds gaps, it blocks the stop, lists them, and
+  sends Claude back to close them.
+- **The skill** spells out the checklist for when Claude is about to report results.
 
-- blank table cells: `—`, `-`, `?`, `n/a`, `TBD`, `unknown`;
-- unverified claims: "not checked", "not run", "untested", "I didn't verify";
-- hedges where a measurement was possible: "should work", "probably works", "presumably", "my estimate";
-- skipped work: "skipped the test", "left for later".
-
-If it finds any, it blocks the stop, lists them, and tells Claude to close each one with its tools (read the
-log, run the test, measure) and rewrite the reply. It bounces a reply at most twice, then lets it through.
-
-Code blocks, inline code, quoted phrases and `>` quotes are ignored, so talking *about* "should work" does not
-trigger it.
-
-## Gaps that really cannot be closed
-
-Put them on their own line starting with `Unresolved:` and say why and what it would take:
+### Core concept
 
 ```
-Unresolved: run 3 finish time; it is still running, done by about 13:05.
+# You ask:            "Compare the two boxes."
+# Claude answers:     | rtx | — |   "speeds not measured"
+# Claude tries to stop
+# homer-loop:         "D'oh! 1 gap: blank table cell | rtx | — |"
+# Claude goes back:   reads the server log, finds 40.2 tok/s
+# Claude answers:     | rtx | 40.2 tok/s |
+# homer-loop:         clean, stop allowed
 ```
 
-Those lines are exempt. Everything else gets closed or explained.
+Anything that truly cannot be closed goes on its own line starting with `Unresolved:`, with the reason and what it
+would take. Those lines pass. Everything else gets closed or explained.
 
-## Install
+## Quick start
 
 ```
 /plugin marketplace add an80sPWNstar/homer-loop
 /plugin install homer-loop@homer-loop
 ```
 
-Needs `perl` (ships with macOS, Linux and Git for Windows).
+Restart Claude Code. From then on every reply is checked. There is nothing to start and no prompt to write.
+
+**Cost:** about 200 tokens per session always on (the reminder plus the skill and command descriptions, by Claude Code's own `claude plugin details` estimate), about 0.05 s of script time per reply, and one extra turn only when a reply gets sent back.
+
+## What it catches
+
+| Kind | Examples |
+|---|---|
+| Blank table cell | `—` `-` `?` `…` `n/a` `TBD` `pending` `unknown` `not run` |
+| Unverified claim | "not checked", "not tested", "untested", "I didn't verify" |
+| Hedge | "should work", "probably fixed", "seems to work", "in theory", "IIRC", "my estimate" |
+| Skipped work | "I skipped the build", "left for later", "I'll check that later" |
+| Handing the work back | "you can run the tests to confirm", "let me know if it works", "want me to check the log?" |
+| Quitting early | "should I continue?", "want me to go ahead?" (not for outward or destructive steps: post, push, delete, reboot, stop) |
+| Ignored error | the turn's last tool call failed and the reply never mentions it |
+
+Code blocks, inline code, quoted phrases and `>` quotes are skipped, so talking *about* "should work" does not trigger
+it. A reply is sent back at most twice; then it goes through.
+
+## Commands
+
+Plugin commands are namespaced. The short form works when no other plugin uses the same name; the full form always works:
+`/homer-loop:homer-status`, `/homer-loop:homer-off`, `/homer-loop:homer-on` (Node edition: `/homer-loop-node:...`).
+
+### /homer-status
+
+Shows whether homer-loop is on for this project, how many replies it has checked, how many it caught, by kind, and the
+last five catches.
+
+### /homer-off
+
+Turns homer-loop off for this project (writes `.claude/homer-loop.off`). Homer goes back to the couch.
+
+### /homer-on
+
+Turns it back on for this project.
+
+To turn it off for one shell instead, start Claude Code with `HOMER_LOOP=off`.
+
+## Getting the most out of it
+
+### 1. Let it bounce
+
+A bounce costs one extra turn, and only when it catches something. A clean reply costs about 0.05 s of script time.
+Don't switch it off because a reply came back; that reply was about to waste your time.
+
+### 2. Use `Unresolved:` honestly
+
+```
+Unresolved: run 3 finish time; it is still running and ends by about 13:05.
+```
+
+That line is how Claude says "this cannot be closed yet, and here is why." Rewording a gap so the pattern misses it is
+the thing homer-loop exists to stop; the skill tells Claude so.
+
+### 3. Point it at your own rules
+
+The patterns live in `shared/rules.json`. Add the phrases your sessions keep producing, run `perl tools/sync.pl`, and
+the tests check that both editions picked them up.
+
+## Philosophy
+
+<!-- DRAFT: Bryan is writing his own versions of these lines. -->
+
+### 1. Clocking In Isn't Working
+An answer to the question is not the job done.
+
+### 2. The Donut's in the Log
+The number you skipped is sitting in a file. Go get it.
+
+### 3. No Napping Before Quitting Time
+Don't stop to ask "should I keep going?" when the job is yours.
+
+### 4. Don't Make the Boss Do Your Job
+"You can run X to verify" means you run X.
+
+### 5. Close Enough Doesn't Get Paid
+"Should work" isn't "works."
+
+### 6. Say It or Solve It
+Anything you truly can't close gets an `Unresolved:` line with the reason.
+
+## When to use homer-loop
+
+**Good for:**
+- Status reports, benchmarks, comparisons, audits: anything with numbers or a table
+- Long sessions where small skipped checks pile up
+- Work you will act on without re-checking yourself
+
+**Not needed for:**
+- Brainstorming, naming, drafting prose where nothing is measured
+- Throwaway one-liners (turn it off per project with `/homer-off`)
+
+## Real-world results
+
+Measured on one user's real sessions, 2026-12-04 to 12-14:
+
+- **208 replies across 20 sessions** were scanned. homer-loop flagged **43 (21%)**. Most hits were honest admissions
+  such as "Not checked: whether your file trains", which it now pushes Claude to actually check.
+- Of the 5 replies the user called out as lazy in the very next message, it caught **3**, including the comparison
+  table with `—` where the rtx speeds belonged; those speeds were in a server log the whole time.
+- Live in Claude Code (Haiku): a reply with a `—` cell bounced once, Claude looked into it and wrote an `Unresolved:`
+  line, done in 5.1 s for about $0.002. A clean reply passed in 1.4 s with no bounce.
+- The hook script runs in about 10 ms on Linux and 50 ms on macOS.
+
+## Platform support
+
+The default edition runs on **core Perl** with no extra modules: nothing to install on macOS, Linux, or Windows with
+Git for Windows.
+
+| Platform | Default edition (Perl) | Node edition |
+|---|---|---|
+| macOS 15 | works out of the box (Perl 5.34 ships with macOS) | needs Node 18+ installed |
+| Linux | works out of the box on standard installs (`perl` package) | needs Node 18+ installed |
+| Windows with Git for Windows | works (Git for Windows bundles Perl) | needs Node 18+ installed |
+| Windows **without** Git for Windows | **does not run** (see below) | works with Node 18+ |
+
+Tested on macOS 15.7 (Perl), Ubuntu with Perl 5.38 and Node 18, and Windows 11 with Perl 5.42 and Node 24.
+
+### The Windows limit
+
+On Windows, Claude Code runs hooks in **Git Bash**, or in **PowerShell** when Git for Windows is not installed.
+PowerShell has no Perl, so there the default edition's hooks fail. The failure does not block anything: homer-loop
+simply does nothing.
+
+**Fix it either way:**
+
+1. **Install Git for Windows** (https://git-scm.com/download/win). Claude Code then runs hooks in Git Bash, which
+   includes Perl. Restart Claude Code. Nothing else to change.
+2. **Or use the Node edition.** Install Node.js 18 or newer (https://nodejs.org), then:
+   ```
+   /plugin uninstall homer-loop@homer-loop
+   /plugin install homer-loop-node@homer-loop
+   ```
+   Same rules, same commands, same behavior. Both editions read the same `rules.json` and pass the same tests.
+
+Check whether Git for Windows is installed: `git --version` in PowerShell should print a version.
 
 ## Turn it off
 
-- For one shell: `HOMER_LOOP=off claude`
-- For one project: create `.claude/homer-loop.off`
+- One project: `/homer-off` (undo with `/homer-on`)
+- One shell: `HOMER_LOOP=off claude`
 - For good: `/plugin uninstall homer-loop@homer-loop`
 
-## Tests
+## Development
 
 ```
-prove tests/
+perl tests/editions.t     # both editions against tests/cases.json (Node part skips if node is missing)
+perl tests/sync.t         # plugin copies of shared files are current
+perl tools/sync.pl        # copy shared/ into both plugins after editing it
 ```
+
+`prove tests/` works too where `prove` is installed.
 
 ## Why "Homer"
 
-Anthropic's [ralph-loop](https://github.com/anthropics/claude-plugins-public/tree/main/plugins/ralph-loop)
-is named for Ralph Wiggum's cheerful persistence. Homer Simpson is famous for doing the visible part of a job and
-hoping nobody checks the rest. This plugin checks the rest.
+ralph-loop is named for Ralph Wiggum's cheerful persistence. Homer Simpson is the patron saint of doing the visible
+part of the job, skipping the rest, and still expecting the full day's pay. This plugin checks the rest.
 
 Not affiliated with or endorsed by The Simpsons, 20th Television, or Anthropic.
+
+## Learn more
+
+- [ralph-loop](https://github.com/anthropics/claude-plugins-public/tree/main/plugins/ralph-loop): the persistence loop
+  homer-loop is a sibling to
+- [Claude Code hooks reference](https://code.claude.com/docs/en/hooks): how Stop hooks block and feed a reason back
 
 ## License
 

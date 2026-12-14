@@ -33,4 +33,5 @@ This skill is the opposite: finish the job before you report it.
 - **UserPromptSubmit** adds a two-line reminder to each message (about 80 tokens, cached after the first).
 - **Stop** scans the final reply. If it finds gaps it blocks the stop and lists them, at most twice per reply;
   a clean reply costs nothing but the script's run time.
-- Turn off for a shell with `HOMER_LOOP=off`, or for a project by creating `.claude/homer-loop.off`.
+- `/homer-status` shows how often it has caught you; `/homer-off` and `/homer-on` switch it per project.
+- Turn off for a shell with `HOMER_LOOP=off`.

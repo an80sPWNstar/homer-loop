@@ -1,0 +1,38 @@
+{
+  "comment": "Shared detector cases. Both editions must give the same verdict for every case.",
+  "caught": [
+    "| Box | Speed |\n|---|---|\n| rtx | — |\n| tesla | 28.7 |",
+    "| Run | Result |\n|---|---|\n| 3 | pending |",
+    "That should work now.",
+    "I did not check the log.",
+    "We haven't run it.",
+    "Speeds: not measured yet.",
+    "It probably works.",
+    "Presumably fine.",
+    "In theory the cache fits.",
+    "You can run the tests to confirm.",
+    "Want me to check the log?",
+    "Should I continue with the rest?",
+    "Let me know if it works.",
+    "I skipped the build to save time.",
+    "| Box | Speed |\n|---|---|\n| rtx | — |\nUnresolved: something else."
+  ],
+  "pass": [
+    "| a | b |\n|:--|--:|\n| 1 | 2 |",
+    "Tesla is not running Flash.",
+    "Ran it: 34/34 pass.",
+    "The run should finish by 13:05.",
+    "Build: 688/688, 0 errors.",
+    "They haven't run it on their cards.",
+    "It flags \"should work\" and \"probably\".",
+    "Should I push it to GitHub?",
+    "Want me to delete the old branch?",
+    "```\nshould work\n```\n> I did not check\n`not checked`\nUnresolved: run 3 not run yet; finishes 13:05.",
+    "| Box | Speed |\n|---|---|\n| rtx | — |\nUnresolved: rtx speed; the box is offline."
+  ],
+  "turn": [
+    { "text": "All good.", "last_error": true, "caught": true },
+    { "text": "The build failed with an error.", "last_error": true, "caught": false },
+    { "text": "All good.", "last_error": false, "caught": false }
+  ]
+}

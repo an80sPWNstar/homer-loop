@@ -1,12 +1,19 @@
 {
   "name": "homer-loop",
-  "description": "homer-loop: catch half-finished replies before Claude hands them over",
+  "description": "homer-loop: catch Claude half-assing a reply before it reaches you",
   "owner": { "name": "an80sPWNstar" },
   "plugins": [
     {
       "name": "homer-loop",
-      "description": "Reminder before every task plus a Stop hook that sends Claude back to close gaps it was about to hand you.",
-      "source": "./",
+      "description": "Default edition (core Perl: macOS, Linux, Windows with Git for Windows). Stop hook sends Claude back to close the gaps it was about to hand you.",
+      "source": "./plugins/homer-loop",
+      "category": "productivity",
+      "homepage": "https://github.com/an80sPWNstar/homer-loop"
+    },
+    {
+      "name": "homer-loop-node",
+      "description": "Node edition of homer-loop, for Windows without Git for Windows (hooks run in PowerShell there) or anyone who prefers Node 18+. Same rules, same behavior.",
+      "source": "./plugins/homer-loop-node",
       "category": "productivity",
       "homepage": "https://github.com/an80sPWNstar/homer-loop"
     }
