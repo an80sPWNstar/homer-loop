@@ -21,5 +21,8 @@ for my $p (sort keys %run) {
         (my $want = slurp(catfile($root, 'shared', 'commands', "$c.md"))) =~ s/\{\{RUN\}\}/$run{$p}/g;
         is(slurp(catfile($dir, 'commands', "$c.md")), $want, "$p $c.md is current");
     }
+    next unless $p eq q(homer-loop-node);   # check-draft.js is Node, so only the Node edition carries it
+    ok(-e catfile($root, qw(shared check-draft.js)), "shared check-draft.js exists");
+    is(slurp(catfile($dir, qw(scripts check-draft.js))), slurp(catfile($root, qw(shared check-draft.js))), "$p check-draft.js is current");
 }
 done_testing();
