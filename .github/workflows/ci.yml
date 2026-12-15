@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main, chat-edition]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # macOS ships Perl; ubuntu ships Perl; windows-latest ships Strawberry Perl.
+      - name: Run test suite
+        shell: bash
+        run: |
+          perl tests/editions.t
+          perl tests/sync.t
+          perl tests/check-draft.t

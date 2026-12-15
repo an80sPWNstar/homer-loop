@@ -122,7 +122,15 @@ function disabled(cwd) {
   return '';
 }
 
-const bounceFile = sid => path.join(os.tmpdir(), `homer-loop-${String(sid || 'x').replace(/[^\w-]/g, '')}.count`);
+// Bounce counters live under the user's own config dir, not the shared temp
+// dir: a predictable name in /tmp lets another local user pre-create or swap
+// the file (symlink attack) or read how often sessions bounce.
+function bounceFile(sid) {
+  const base = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
+  const dir = path.join(base, 'homer-loop');
+  try { fs.mkdirSync(dir, { recursive: true }); } catch {}
+  return path.join(dir, `bounces-${String(sid || 'x').replace(/[^\w-]/g, '')}.count`);
+}
 
 function statsFile() {
   const base = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');

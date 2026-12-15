@@ -6,7 +6,10 @@ use File::Spec;
 use File::Temp qw(tempdir);
 use IPC::Open2;
 our $JSON = JSON::PP->new->utf8->canonical;
-our $TMP  = tempdir(CLEANUP => 1);
+# A native Windows path when one is available: the Node edition's scripts are
+# native node.exe and cannot read /tmp-style MSYS paths, and cygpath may not be
+# on PATH in a plain PowerShell run.
+our $TMP  = tempdir(CLEANUP => 1, DIR => ($ENV{TEMP} || $ENV{TMP} || $ENV{TMPDIR} || undef));
 my $n = 0;
 sub slurp_json { open my $f, '<:raw', $_[0] or die "$_[0]: $!"; local $/; my $s = $JSON->decode(<$f>); close $f; $s }
 sub transcript {
@@ -45,7 +48,8 @@ sub run_cmd {
 sub native_path {
     my ($p) = @_;
     return $p unless $^O eq "msys" || $^O eq "cygwin";
-    chomp(my $w = `cygpath -w "$p"`);
-    return $w;
+    return $p if $p =~ m{^[A-Za-z]:[\\/]};    # already a Windows path
+    chomp(my $w = `cygpath -w "$p" 2>NUL 2>&1`);
+    return $w =~ /\S/ ? $w : $p;
 }
 1;
