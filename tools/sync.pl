@@ -23,5 +23,7 @@ for my $p (sort keys %run) {
         (my $md = slurp(catfile($root, 'shared', 'commands', "$c.md"))) =~ s/\{\{RUN\}\}/$run{$p}/g;
         spew(catfile($dir, 'commands', "$c.md"), $md);
     }
+    spew(catfile($dir, 'scripts', 'check-draft.js'), slurp(catfile($root, 'shared', 'check-draft.js')))
+        if $p eq 'homer-loop-node';   # Node script: only the Node edition carries it
     print "synced $p\n";
 }

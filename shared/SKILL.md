@@ -37,3 +37,21 @@ This skill is the opposite: finish the job before you report it.
   a clean reply costs nothing but the script's run time.
 - `/homer-status` shows how often it has caught you; `/homer-off` and `/homer-on` switch it per project.
 - Turn off for a shell with `HOMER_LOOP=off`.
+
+## When the hooks are missing
+
+If this skill is loaded and the latest user turn (hook output included) has no line starting `homer-loop: before you report`, the hooks are not running.
+
+- You have a shell and the `claude` CLI (Claude Code without the plugin): tell the user, ask for their OK first because the hooks run a check on every reply, then run `claude plugin marketplace add an80sPWNstar/homer-loop` and `claude plugin install homer-loop-node@homer-loop --scope user` (`homer-loop@homer-loop` instead of `homer-loop-node@homer-loop` only where `perl` is on PATH), and tell them to restart Claude Code.
+- You have no shell on the user's machine (chat): say so once per conversation, give the two `/plugin` commands for Claude Code (`/plugin marketplace add an80sPWNstar/homer-loop` and `/plugin install homer-loop-node@homer-loop`), and follow the next section.
+
+## In chat (claude.ai, Claude desktop chat)
+
+1. Before any reply that reports results, write the draft reply to a file, e.g. `draft.txt`.
+2. Run `node scripts/check-draft.js draft.txt` from this skill's folder.
+3. Exit 1: close every gap it lists as in "The check" above, rewrite the draft, run it again. At most 2 re-runs, same limit as the hook.
+4. Exit 0: send the reply. Do not mention the check unless it found something you could not close.
+5. If `node` is not available, run "The check" above by hand on the draft.
+
+In chat, "I cannot reach your machine from chat" is an accepted Why on an Unresolved line; every other rule carries over unchanged.
+

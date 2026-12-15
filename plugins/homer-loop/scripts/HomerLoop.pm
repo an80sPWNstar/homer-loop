@@ -140,9 +140,15 @@ sub disabled {
     return '';
 }
 
+# Bounce counters live under the user's own config dir, not the shared temp
+# dir: a predictable name in /tmp lets another local user pre-create or swap
+# the file (symlink attack) or read how often sessions bounce.
 sub bounce_file {
     (my $sid = shift // 'x') =~ s/[^\w-]//g;
-    return File::Spec->catfile(File::Spec->tmpdir, "homer-loop-$sid.count");
+    my $base = $ENV{CLAUDE_CONFIG_DIR} || File::Spec->catdir($ENV{HOME} || $ENV{USERPROFILE} || '.', '.claude');
+    my $dir  = File::Spec->catdir($base, 'homer-loop');
+    eval { File::Path::make_path($dir) };
+    return File::Spec->catfile($dir, "bounces-$sid.count");
 }
 
 sub stats_file {

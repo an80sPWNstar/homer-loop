@@ -61,6 +61,7 @@ Restart Claude Code. From then on every reply is checked. There is nothing to st
 | Unverified claim | "not checked", "not tested", "untested", "I didn't verify" |
 | Hedge | "should work", "probably fixed", "seems to work", "in theory", "IIRC", "my estimate" |
 | Skipped work | "I skipped the build", "left for later", "I'll check that later" |
+| Left undone | "I left it", "left as is", "it's cosmetic", "didn't bother" |
 | Handing the work back | "you can run the tests to confirm", "let me know if it works", "want me to check the log?" |
 | Quitting early | "should I continue?", "want me to go ahead?" (not for outward or destructive steps: post, push, delete, reboot, stop) |
 | Missing tool | "Node is not installed", "no jq installed": install it, or say why you can't |
@@ -207,6 +208,31 @@ simply does nothing.
 
 Check whether Git for Windows is installed: `git --version` in PowerShell should print a version.
 
+## Claude.ai and Claude desktop chat
+
+Hooks do not run in chat. As Anthropic's help pages state: "Hooks and sub-agents run in Cowork and Claude Code, not in chat." The plugin alone does nothing there. The chat edition is a skill that runs the same scan by hand.
+
+### Set it up
+
+1. Turn on code execution: Settings > Capabilities > "Code execution and file creation".
+2. Build the zip with `perl tools/build-chat.pl` (writes `dist/homer-loop-chat.zip`), or download it from the repo's releases page when one is published.
+3. Upload it as a skill: Customize > Skills > "+" > Create skill > Upload a skill (on newer layouts it is under Plugins).
+4. Paste the two reminder lines into profile preferences (Settings > Profile > personal preferences) or a Project's instructions:
+
+```text
+Before any reply that reports results, status or "done": close every gap your tools can close. No blank or "—" table cells, no "not checked", "should work" or "probably", no "want me to check?" when you can check.
+Anything that truly cannot be closed goes on its own line: "Unresolved: <what>. Why: <reason>. Needs: <what it takes>." When the homer-loop skill is available, run its check-draft script on your draft before sending.
+```
+
+### What you lose without hooks
+
+- Nothing forces Claude to run the check; it runs because the skill says to, so expect fewer catches than the Stop hook.
+- It needs code execution turned on.
+- Skills load only when Claude judges them relevant, which is why the reminder goes in preferences.
+- Anthropic's help pages name Python and JavaScript for the chat code sandbox but do not say Node.js is installed; if `node` is missing, Claude runs the checklist by hand instead.
+
+For the full version with hooks, use Claude Code (the desktop app's Code tab counts) and the Quick start above.
+
 ## Turn it off
 
 - One project: `/homer-off` (undo with `/homer-on`)
@@ -218,7 +244,9 @@ Check whether Git for Windows is installed: `git --version` in PowerShell should
 ```
 perl tests/editions.t     # both editions against tests/cases.json (Node part skips if node is missing)
 perl tests/sync.t         # plugin copies of shared files are current
+perl tests/check-draft.t  # the chat checker and the chat zip (skips if node is missing)
 perl tools/sync.pl        # copy shared/ into both plugins after editing it
+perl tools/build-chat.pl  # build dist/homer-loop-chat.zip for claude.ai and desktop chat
 ```
 
 `prove tests/` works too where `prove` is installed.

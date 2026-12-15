@@ -74,6 +74,14 @@ for my $name (qw(perl node)) {
             like($vague && $vague->{reason}, qr/vague unresolved/, 'a vague Unresolved line is sent back');
             my $remind = run_cmd([@{ $e->{run} }, catfile($e->{dir}, "remind.$e->{ext}")], $TMP);
             like($remind, qr/^homer-loop: before you report/, 'reminder prints');
+            like($remind, qr/left it.*left as is.*cosmetic.*didn't bother/s, 'reminder names the leftovers');
+
+            # Bounce counters live under the user's config dir, not the shared temp dir.
+            my $bf = $name eq 'perl'
+                ? do { require "$FindBin::Bin/../plugins/homer-loop/scripts/HomerLoop.pm"; HomerLoop::bounce_file('sid-x') }
+                : do { my $out = `node -e "console.log(require('./plugins/homer-loop-node/scripts/homer-loop.js').bounceFile('sid-x'))"`; chomp $out; $out };
+            like($bf, qr/homer-loop[\/\\]bounces-sid-x\.count$/, 'bounce file is under the config dir');
+            unlike($bf, qr{[\/\\]Temp[\/\\]|[\/\\]tmp[\/\\]}, 'bounce file is not in the shared temp dir');
 
             my @ctl  = (@{ $e->{run} }, catfile($e->{dir}, "homer-ctl.$e->{ext}"));
             my $proj = tempdir(CLEANUP => 1);
