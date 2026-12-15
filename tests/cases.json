@@ -19,7 +19,11 @@
     "| Platform | Perl | Node |\n|---|---|---|\n| macOS 15.7 (VM) | pass | skipped: the VM has no Node |",
     "Unresolved: the Node edition on macOS. The Mac VM has no Node, and installing it would change your VM. Node itself is tested on Windows and Linux.",
     "Unresolved: macOS.",
-    "The Mac VM has no Node, and node is not installed there."
+    "The Mac VM has no Node, and node is not installed there.",
+    "The systemd Description= label is stale, but it's cosmetic, I left it.",
+    "I left the docs as is.",
+    "I didn't bother with the changelog.",
+    "The lint warnings are skipped for now."
   ],
   "pass": [
     "| a | b |\n|:--|--:|\n| 1 | 2 |",

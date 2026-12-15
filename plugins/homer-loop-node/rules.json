@@ -61,6 +61,22 @@
     ],
     [
       "skipped",
+      "\\bskipped\\b"
+    ],
+    [
+      "left undone",
+      "\\bleft (?:it|that|this|them|those)\\b|\\bleft (?:[A-Za-z0-9_]+\\s+){0,3}?as (?:is|was)\\b"
+    ],
+    [
+      "left undone",
+      "\\bcosmetic\\b"
+    ],
+    [
+      "left undone",
+      "\\bdidn'?t bother\\b"
+    ],
+    [
+      "skipped",
       "\\bleft (?:it |that )?for later\\b|\\bTODO later\\b|\\bI'?ll (?:check|verify|test|look into) (?:that |it )?later\\b"
     ],
     [
@@ -84,7 +100,7 @@
   "outward": "\\b(?:post|push|publish|merge|delete|remove|send|email|buy|pay|deploy|release|reboot|shut ?down|restart|stop|drop|overwrite|force)\\b",
   "error_ack": "\\b(?:error|fail|failed|failure|couldn'?t|could not|didn'?t work|unresolved|broke|crash)",
   "unresolved": "^\\s*[-*]?\\s*\\**unresolved\\**\\s*:",
-  "reminder": "homer-loop: before you report, close every gap your tools can close: no blank, \"-\" or \"skipped\" table cells, no \"not checked/not run/should work/probably\" claims, no \"want me to check?\" when you can just check, no missing tool you could install, no skipped step or ignored error. Read the log, run the test, install it, measure. Anything that truly cannot be closed goes on its own line: \"Unresolved: <what>. Why: <reason>. Needs: <what it takes>.\" If the only blocker is a change you could make yourself, make it, or say it needs the user's OK and why. A Stop hook checks the final reply.",
+  "reminder": "homer-loop: before you report, close every gap your tools can close: no blank, \"-\" or \"skipped\" table cells, no \"not checked/not run/should work/probably\" claims, no \"want me to check?\" when you can just check, no missing tool you could install, no skipped step or ignored error, no \"left it\", \"left as is\", \"cosmetic\" or \"didn't bother\" leftovers. Read the log, run the test, install it, measure. Anything that truly cannot be closed goes on its own line: \"Unresolved: <what>. Why: <reason>. Needs: <what it takes>.\" If the only blocker is a change you could make yourself, make it, or say it needs the user's OK and why. A Stop hook checks the final reply.",
   "block_instructions": "For each one: if your tools can close it (read the log, run the test, install the missing tool, rebuild, measure), do that now and rewrite the reply with the real result. If it truly cannot be closed, put it on its own line as \"Unresolved: <what>. Why: <reason>. Needs: <what it takes>.\" If the only blocker is a change you could make yourself (installing something, editing a config), either make it or state that it needs the user's OK and why. Do not just reword the gap to get past this check.",
   "cell_gap": "^(?:skipped|not (?:run|tested|installed|available|measured|checked|done|verified)|untested|unverified|missing|unavailable|n/a)\\b",
   "unresolved_why": "\\b(?:because|since|why|due to|as)\\b|[;—]|:\\s",

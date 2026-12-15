@@ -6,9 +6,13 @@ import fs from "fs"
 import os from "os"
 import path from "path"
 import { createRequire } from "module"
+import { fileURLToPath } from "url"
 
 const require = createRequire(import.meta.url)
 const { loadRules, findGaps, disabled, recordStats } = require("../plugins/homer-loop-node/scripts/homer-loop.js")
+
+const CTL = fileURLToPath(new URL("../plugins/homer-loop-node/scripts/homer-ctl.js", import.meta.url)).replace(/\\/g, "/")
+const run = (arg) => "!`node \"" + CTL + "\" " + arg + "`"
 
 const HOME = os.homedir()
 const LOG_DIR = path.join(HOME, ".local", "share", "opencode", "log")
@@ -92,6 +96,24 @@ async function handle(client, sid, st, directory) {
 }
 
 export const HomerLoopPlugin = async ({ client, directory }) => ({
+  config: async (cfg) => {
+    try {
+      cfg.command ??= {}
+      cfg.command["homer-off"] = {
+        description: "Turn homer-loop off for this project (Homer goes back to the couch)",
+        template: run("off") + "\n\nRepeat the line above to the user, word for word, and nothing else.",
+      }
+      cfg.command["homer-on"] = {
+        description: "Turn homer-loop back on for this project",
+        template: run("on") + "\n\nRepeat the line above to the user, word for word, and nothing else.",
+      }
+      cfg.command["homer-status"] = {
+        description: "Show whether homer-loop is on and how often it has caught half-assing",
+        template: run("status") + "\n\nShow the status above to the user exactly as printed, in a code block, and nothing else.",
+      }
+    } catch {}
+  },
+
   "experimental.chat.system.transform": async (input, output) => {
     try {
       if (disabled(directory)) return

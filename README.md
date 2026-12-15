@@ -61,6 +61,7 @@ Restart Claude Code. From then on every reply is checked. There is nothing to st
 | Unverified claim | "not checked", "not tested", "untested", "I didn't verify" |
 | Hedge | "should work", "probably fixed", "seems to work", "in theory", "IIRC", "my estimate" |
 | Skipped work | "I skipped the build", "left for later", "I'll check that later" |
+| Left undone | "I left it", "left as is", "it's cosmetic", "didn't bother" |
 | Handing the work back | "you can run the tests to confirm", "let me know if it works", "want me to check the log?" |
 | Quitting early | "should I continue?", "want me to go ahead?" (not for outward or destructive steps: post, push, delete, reboot, stop) |
 | Missing tool | "Node is not installed", "no jq installed": install it, or say why you can't |
