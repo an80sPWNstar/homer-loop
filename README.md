@@ -217,6 +217,7 @@ Hooks do not run in chat. As Anthropic's help pages state: "Hooks and sub-agents
 1. Turn on code execution: Settings > Capabilities > "Code execution and file creation" ("Create and edit files" on newer layouts).
 2. Download `homer-loop-chat.zip` from the repo's releases page, or build it with `perl tools/build-chat.pl` (writes `dist/homer-loop-chat.zip`).
 3. Upload it: Plugins in the sidebar (or claude.ai/plugins) > Add > Upload plugin. If your sidebar still shows Customize, use Customize > Skills > "+" > Create skill > Upload a skill.
+   On a Team or Enterprise plan an Owner can upload it once for everyone instead: Organization settings > Plugins & skills > Add > Upload a skill. "Code execution and file creation" and "Skills" must both be on for the organization (Team has both on by default).
 4. Paste the two reminder lines into profile preferences (Settings > Profile > personal preferences) or a Project's instructions:
 
 ```text
