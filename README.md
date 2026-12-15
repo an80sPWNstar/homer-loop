@@ -229,7 +229,7 @@ Anything that truly cannot be closed goes on its own line: "Unresolved: <what>. 
 - Nothing forces Claude to run the check; it runs because the skill says to, so expect fewer catches than the Stop hook.
 - It needs code execution turned on.
 - Skills load only when Claude judges them relevant, which is why the reminder goes in preferences.
-- Anthropic's help pages name Python and JavaScript for the chat code sandbox but do not say Node.js is installed; if `node` is missing, Claude runs the checklist by hand instead.
+- Anthropic's help pages do not say the chat sandbox has Node.js. In a test in Claude desktop chat (2026-12-15) it did: `check-draft.js` ran and caught a "left it" gap. If `node` is ever missing, Claude runs the checklist by hand instead.
 
 For the full version with hooks, use Claude Code (the desktop app's Code tab counts) and the Quick start above.
 
