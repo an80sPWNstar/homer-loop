@@ -4,7 +4,8 @@
 
 Anthropic's [ralph-loop](https://github.com/anthropics/claude-plugins-public/tree/main/plugins/ralph-loop) keeps Claude
 going until the job is done. homer-loop handles the other half: Claude finishing the visible part of a job, skipping the
-rest, and handing you the reply anyway.
+rest, and handing you the reply anyway. This half-assed work and skipping easy steps because it's lazy got me so upset
+that I finally made this hook/plugin to TRY to get Claude to not act like Homer Simpson :)
 
 You have seen it: a comparison table with a `—` where a number should be, "not checked", "should work now", "want me
 to look at the log?", a failed command that never comes up again. The data was usually one tool call away. homer-loop
@@ -70,7 +71,8 @@ Restart Claude Code. From then on every reply is checked. There is nothing to st
 | Fixable excuse | an `Unresolved:` line blaming something Claude could fix itself ("not installed", "would change your VM", "would take a minute") without asking for your OK |
 
 Code blocks, inline code, quoted phrases and `>` quotes are skipped, so talking *about* "should work" does not trigger
-it. A reply is sent back at most twice; then it goes through.
+it. A reply is sent back at most twice; then it goes through. There's a good chance it covers more. There's also a 100% 
+chance that it doesn't cover everything. Please submit either issues or PR's so we can make this as thorough as possible!
 
 ## Commands
 
@@ -117,7 +119,7 @@ the tests check that both editions picked them up.
 ## Philosophy
 
 
-Homer told Lisa the American way: don't strike, just go in every day and do it really half-assed (*The PTA Disbands*).
+Homer told Lisa what he thinks the American way is: don't strike, just go in every day and do it really half-assed (*The PTA Disbands*).
 These are the rules for doing the opposite.
 
 ### 1. The Donut's in the Log
