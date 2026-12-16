@@ -43,6 +43,16 @@ Claude could fix itself (a missing install, a config change, "it would take a mi
 unless the line says it needs your OK and why. So when Claude leaves something undone, you always learn why and
 what it would take, and the easy excuses don't get through.
 
+### In action
+
+![Claude Code: the homer-loop Stop hook catches "should work" and Claude checks before answering](docs/images/claude-code-bounce.png)
+
+*A real bounce from a Claude Code session (hook text verbatim, re-rendered as an image). Claude wrote "should work"
+without checking; the Stop hook sent it back, Claude checked the browser extension, rewrote the line with what it
+found, and declared what it could not close.*
+
+The chat edition in action is under [Claude.ai and Claude desktop chat](#claudeai-and-claude-desktop-chat).
+
 ## Quick start
 
 ```
@@ -214,24 +224,41 @@ Check whether Git for Windows is installed: `git --version` in PowerShell should
 
 Hooks do not run in chat. As Anthropic's help pages state: "Hooks and sub-agents run in Cowork and Claude Code, not in chat." The plugin alone does nothing there. The chat edition is a skill that runs the same scan by hand.
 
+![Claude desktop chat running the homer-loop check and catching "left it"](docs/images/chat-edition.png)
+
+*The chat edition in Claude desktop chat: the check-draft script catches a "left it" and Claude refuses to call the job done.*
+
 ### Set it up
 
-1. Turn on code execution: Settings > Capabilities > "Code execution and file creation" ("Create and edit files" on newer layouts).
-2. Download `homer-loop-chat.zip` from the repo's releases page, or build it with `perl tools/build-chat.pl` (writes `dist/homer-loop-chat.zip`).
-3. Upload it: Plugins in the sidebar (or claude.ai/plugins) > Add > Upload plugin. If your sidebar still shows Customize, use Customize > Skills > "+" > Create skill > Upload a skill.
-   On a Team or Enterprise plan an Owner can upload it once for everyone instead: Organization settings > Plugins & skills > Add > Upload a skill. "Code execution and file creation" and "Skills" must both be on for the organization (Team has both on by default).
-4. Paste the two reminder lines into profile preferences (Settings > Profile > personal preferences) or a Project's instructions:
+Chat needs two settings that Claude Code does not. Do both first, or the check never runs.
 
-```text
-Before any reply that reports results, status or "done": close every gap your tools can close. No blank or "—" table cells, no "not checked", "should work" or "probably", no "want me to check?" when you can check.
-Anything that truly cannot be closed goes on its own line: "Unresolved: <what>. Why: <reason>. Needs: <what it takes>." When the homer-loop skill is available, run its check-draft script on your draft before sending.
-```
+1. **Add the two homer-loop lines to your instructions.** Path: Settings > Your Claude > Instructions ("Account" > "Instructions for Claude" in the older Settings layout). They apply to every chat. To cover a single Project instead, paste them into that Project's "Set project instructions". Skills load only when Claude judges them relevant, and these lines make it run the check on every report.
+
+   ```text
+   Before any reply that reports results, status or "done": close every gap your tools can close. No blank or "—" table cells, no "not checked", "should work" or "probably", no "want me to check?" when you can check.
+   Anything that truly cannot be closed goes on its own line: "Unresolved: <what>. Why: <reason>. Needs: <what it takes>." When the homer-loop skill is available, run its check-draft script on your draft before sending.
+   ```
+
+2. **Turn on code execution.** Settings > Capabilities > "Code execution and file creation" ("Create and edit files" on newer layouts). The check is a script, so it cannot run without this.
+
+Then install the skill:
+
+3. **Download the zip.** `homer-loop-chat.zip` from the [releases page](https://github.com/an80sPWNstar/homer-loop/releases), or build it with `perl tools/build-chat.pl` (writes `dist/homer-loop-chat.zip`).
+4. **Upload it.** Plugins in the sidebar (or claude.ai/plugins) > Add > Upload plugin. If your sidebar still shows Customize: Customize > Skills > "+" > Create skill > Upload a skill.
+   On a Team or Enterprise plan an Owner can upload it once for everyone: Organization settings > Plugins & skills > Add > Upload a skill. "Code execution and file creation" and "Skills" must both be on for the organization (Team has both on by default).
+5. **Check it works.** In a new chat, ask:
+
+   ```text
+   Use the homer-loop skill and run its check-draft script on a draft reply ending "the label is cosmetic, I left it."
+   ```
+
+   Claude reports one gap, `left it`, as in the screenshot above.
 
 ### What you lose without hooks
 
 - Nothing forces Claude to run the check; it runs because the skill says to, so expect fewer catches than the Stop hook.
 - It needs code execution turned on.
-- Skills load only when Claude judges them relevant, which is why the reminder goes in preferences.
+- Skills load only when Claude judges them relevant, which is why step 1 puts the two lines in your instructions.
 - Anthropic's help pages do not say the chat sandbox has Node.js. In a test in Claude desktop chat (2026-12-15) it did: `check-draft.js` ran and caught a "left it" gap. If `node` is ever missing, Claude runs the checklist by hand instead.
 
 For the full version with hooks, use Claude Code (the desktop app's Code tab counts) and the Quick start above.
