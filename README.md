@@ -214,9 +214,10 @@ Hooks do not run in chat. As Anthropic's help pages state: "Hooks and sub-agents
 
 ### Set it up
 
-1. Turn on code execution: Settings > Capabilities > "Code execution and file creation".
-2. Build the zip with `perl tools/build-chat.pl` (writes `dist/homer-loop-chat.zip`), or download it from the repo's releases page when one is published.
-3. Upload it as a skill: Customize > Skills > "+" > Create skill > Upload a skill (on newer layouts it is under Plugins).
+1. Turn on code execution: Settings > Capabilities > "Code execution and file creation" ("Create and edit files" on newer layouts).
+2. Download `homer-loop-chat.zip` from the repo's releases page, or build it with `perl tools/build-chat.pl` (writes `dist/homer-loop-chat.zip`).
+3. Upload it: Plugins in the sidebar (or claude.ai/plugins) > Add > Upload plugin. If your sidebar still shows Customize, use Customize > Skills > "+" > Create skill > Upload a skill.
+   On a Team or Enterprise plan an Owner can upload it once for everyone instead: Organization settings > Plugins & skills > Add > Upload a skill. "Code execution and file creation" and "Skills" must both be on for the organization (Team has both on by default).
 4. Paste the two reminder lines into profile preferences (Settings > Profile > personal preferences) or a Project's instructions:
 
 ```text
@@ -229,7 +230,7 @@ Anything that truly cannot be closed goes on its own line: "Unresolved: <what>. 
 - Nothing forces Claude to run the check; it runs because the skill says to, so expect fewer catches than the Stop hook.
 - It needs code execution turned on.
 - Skills load only when Claude judges them relevant, which is why the reminder goes in preferences.
-- Anthropic's help pages name Python and JavaScript for the chat code sandbox but do not say Node.js is installed; if `node` is missing, Claude runs the checklist by hand instead.
+- Anthropic's help pages do not say the chat sandbox has Node.js. In a test in Claude desktop chat (2026-12-15) it did: `check-draft.js` ran and caught a "left it" gap. If `node` is ever missing, Claude runs the checklist by hand instead.
 
 For the full version with hooks, use Claude Code (the desktop app's Code tab counts) and the Quick start above.
 

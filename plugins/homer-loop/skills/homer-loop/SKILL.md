@@ -47,8 +47,8 @@ If this skill is loaded and the latest user turn (hook output included) has no l
 
 ## In chat (claude.ai, Claude desktop chat)
 
-1. Before any reply that reports results, write the draft reply to a file, e.g. `draft.txt`.
-2. Run `node scripts/check-draft.js draft.txt` from this skill's folder.
+1. Before any reply that reports results, write the draft reply to a file in your working folder, not in this skill's folder (it may be read-only), e.g. `draft.txt`.
+2. Run `node <this skill's folder>/scripts/check-draft.js <full path of the draft>`, or pipe the draft in with `-` in place of the path.
 3. Exit 1: close every gap it lists as in "The check" above, rewrite the draft, run it again. At most 2 re-runs, same limit as the hook.
 4. Exit 0: send the reply. Do not mention the check unless it found something you could not close.
 5. If `node` is not available, run "The check" above by hand on the draft.

@@ -1,6 +1,6 @@
 {
   "name": "homer-loop-node",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Stops Claude from half-assing it. A Stop hook catches blank table cells, \"not checked\", \"should work\", \"want me to check?\" and ignored errors in Claude's final reply and sends it back to close them. Ralph keeps going; Homer stops cutting corners. Node edition, for Windows without Git for Windows or anyone who prefers Node 18+.",
   "author": { "name": "an80sPWNstar" },
   "homepage": "https://github.com/an80sPWNstar/homer-loop",
