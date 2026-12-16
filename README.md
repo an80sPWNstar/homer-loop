@@ -11,6 +11,9 @@ You have seen it: a comparison table with a `—` where a number should be, "not
 to look at the log?", a failed command that never comes up again. The data was usually one tool call away. homer-loop
 catches that reply before it reaches you and sends Claude back to finish.
 
+> **Using claude.ai or the Claude desktop chat?** Hooks don't run there, so there's a separate chat edition. Two
+> settings, one upload, about 2 minutes: **[chat setup steps](#claudeai-and-claude-desktop-chat)**.
+
 ## What is homer-loop?
 
 Two hooks and a skill:
@@ -54,6 +57,8 @@ found, and declared what it could not close.*
 The chat edition in action is under [Claude.ai and Claude desktop chat](#claudeai-and-claude-desktop-chat).
 
 ## Quick start
+
+For Claude Code (CLI, IDE, or the desktop app's Code tab). For chat, see [chat setup](#claudeai-and-claude-desktop-chat).
 
 ```
 /plugin marketplace add an80sPWNstar/homer-loop
@@ -224,10 +229,6 @@ Check whether Git for Windows is installed: `git --version` in PowerShell should
 
 Hooks do not run in chat. As Anthropic's help pages state: "Hooks and sub-agents run in Cowork and Claude Code, not in chat." The plugin alone does nothing there. The chat edition is a skill that runs the same scan by hand.
 
-![Claude desktop chat running the homer-loop check and catching "left it"](docs/images/chat-edition.png)
-
-*The chat edition in Claude desktop chat: the check-draft script catches a "left it" and Claude refuses to call the job done.*
-
 ### Set it up
 
 Chat needs two settings that Claude Code does not. Do both first, or the check never runs.
@@ -252,7 +253,11 @@ Then install the skill:
    Use the homer-loop skill and run its check-draft script on a draft reply ending "the label is cosmetic, I left it."
    ```
 
-   Claude reports one gap, `left it`, as in the screenshot above.
+   Claude reports one gap, `left it`, like this:
+
+![Claude desktop chat running the homer-loop check and catching "left it"](docs/images/chat-edition.png)
+
+*The chat edition in Claude desktop chat: the check-draft script catches a "left it" and Claude refuses to call the job done.*
 
 ### What you lose without hooks
 
